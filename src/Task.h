@@ -26,7 +26,11 @@ public:
     void setDeadline(std::string deadline);
     void setStatus(std::string status);
 
+    virtual std::string getType() const = 0;
     virtual int getStudentCount() const = 0;
+    virtual std::vector<int> getStudentIds() const = 0;
+    virtual void addStudent(int id) = 0;
+    virtual void removeStudent(int id) = 0;
 };
 
 class IndividualTask : public Task {
@@ -37,7 +41,11 @@ public:
 
     int getStudentId() const;
     void setStudentId(int id);
+    std::string getType() const override;
     int getStudentCount() const override;
+    std::vector<int> getStudentIds() const override;
+    void addStudent(int id) override;
+    void removeStudent(int id) override;
 };
 
 class TeamTask : public Task {
@@ -46,8 +54,9 @@ class TeamTask : public Task {
 public:
     TeamTask(int id, int project_id, std::string name, std::string description, std::string deadline);
 
-    const std::vector<int>& getStudentIds() const;
-    void addStudent(int id);
-    void removeStudent(int id);
+    std::vector<int> getStudentIds() const override;
+    void addStudent(int id) override;
+    void removeStudent(int id) override;
+    std::string getType() const override;
     int getStudentCount() const override;
 };

@@ -7,6 +7,7 @@ class Project {
     std::string description;
     std::string deadline;
     std::string status;
+    std::string result;
 
 public:
     Project(int id, std::string name, std::string description, std::string deadline);
@@ -16,9 +17,11 @@ public:
     std::string getDescription() const;
     std::string getDeadline() const;
     std::string getStatus() const;
+    std::string getResult() const;
 
     void setName(std::string name);
     void setDescription(std::string description);
     void setDeadline(std::string deadline);
     void setStatus(std::string status);
+    void setResult(std::string result);
 };

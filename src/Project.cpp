@@ -29,6 +29,10 @@ std::string Project::getStatus() const {
     return this->status;
 }
 
+std::string Project::getResult() const {
+    return this->result;
+}
+
 void Project::setName(std::string name) {
     this->name = name;
 }
@@ -43,4 +47,8 @@ void Project::setDeadline(std::string deadline) {
 
 void Project::setStatus(std::string status) {
     this->status = status;
+}
+
+void Project::setResult(std::string result) {
+    this->result = result;
 }

@@ -65,8 +65,29 @@ void IndividualTask::setStudentId(int id) {
     this->student_id = id;
 }
 
+std::string IndividualTask::getType() const {
+    return "individual";
+}
+
 int IndividualTask::getStudentCount() const {
-    return 1;
+    return this->student_id == 0 ? 0 : 1;
+}
+
+std::vector<int> IndividualTask::getStudentIds() const {
+    if (this->student_id == 0) {
+        return {};
+    }
+    return {this->student_id};
+}
+
+void IndividualTask::addStudent(int id) {
+    this->setStudentId(id);
+}
+
+void IndividualTask::removeStudent(int id) {
+    if (this->student_id == id) {
+        this->student_id = 0;
+    }
 }
 
 TeamTask::TeamTask(int id, int project_id, std::string name, std::string description, std::string deadline) :
@@ -74,7 +95,7 @@ TeamTask::TeamTask(int id, int project_id, std::string name, std::string descrip
 {
 }
 
-const std::vector<int>& TeamTask::getStudentIds() const {
+std::vector<int> TeamTask::getStudentIds() const {
     return this->student_ids;
 }
 
@@ -90,6 +111,10 @@ void TeamTask::removeStudent(int id) {
     if (it != student_ids.end()) {
         student_ids.erase(it);
     }
+}
+
+std::string TeamTask::getType() const {
+    return "team";
 }
 
 int TeamTask::getStudentCount() const {
