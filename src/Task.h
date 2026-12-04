@@ -24,7 +24,7 @@ public:
     void setName(std::string name);
     void setDescription(std::string description);
     void setDeadline(std::string deadline);
-    void setStatus(std::string status);
+    bool setStatus(std::string status);
 
     virtual std::string getType() const = 0;
     virtual int getStudentCount() const = 0;

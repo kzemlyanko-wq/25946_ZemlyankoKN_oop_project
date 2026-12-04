@@ -247,7 +247,9 @@ bool DB::load(System& system) {
     while (query.next()) {
         int id = readId(query.value(0));
         Project project(id, query.value(1).toString().toStdString(), query.value(2).toString().toStdString(), query.value(3).toString().toStdString());
-        project.setStatus(query.value(4).toString().toStdString());
+        if (!project.setStatus(query.value(4).toString().toStdString())) {
+            return this->error(query);
+        }
         project.setResult(query.value(5).toString().toStdString());
         if (!temp.addProject(project)) {
             return this->error(query);
@@ -327,7 +329,9 @@ bool DB::load(System& system) {
         else {
             return this->error(query);
         }
-        task->setStatus(status);
+        if (!task->setStatus(status)) {
+            return this->error(query);
+        }
         if (!temp.addTask(std::move(task))) {
             return this->error(query);
         }

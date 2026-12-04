@@ -1,14 +1,6 @@
 #include "System.h"
 #include <utility>
 
-static bool projectStatus(std::string status) {
-    return status == "New" || status == "In progress" || status == "Done";
-}
-
-static bool taskStatus(std::string status) {
-    return status == "To do" || status == "In progress" || status == "Done";
-}
-
 static bool taskType(const Task& task) {
     return (task.getType() == "individual" && task.getStudentIds().size() <= 1) || task.getType() == "team";
 }
@@ -103,7 +95,7 @@ void System::removeTeam(int id) {
 }
 
 bool System::addProject(Project project) {
-    if (project.getId() > 0 && findProject(project.getId()) == nullptr && projectStatus(project.getStatus())) {
+    if (project.getId() > 0 && findProject(project.getId()) == nullptr) {
         this->projects.push_back(project);
         return true;
     }
@@ -154,7 +146,7 @@ void System::removeProject(int id) {
 }
 
 bool System::addTask(std::unique_ptr<Task> task) {
-    if (task == nullptr || task->getId() <= 0 || findTask(task->getId()) != nullptr || findProject(task->getProjectId()) == nullptr || !taskStatus(task->getStatus()) || !taskType(*task)) {
+    if (task == nullptr || task->getId() <= 0 || findTask(task->getId()) != nullptr || findProject(task->getProjectId()) == nullptr || !taskType(*task)) {
         return false;
     }
     for (int id : task->getStudentIds()) {
@@ -270,14 +262,14 @@ void System::removeTaskStudent(int task_id, int student_id) {
 
 void System::setTaskStatus(int id, std::string status) {
     Task* task = editTask(id);
-    if (task != nullptr && taskStatus(status)) {
+    if (task != nullptr) {
         task->setStatus(status);
     }
 }
 
 void System::setProjectStatus(int id, std::string status) {
     Project* project = editProject(id);
-    if (project != nullptr && projectStatus(status)) {
+    if (project != nullptr) {
         project->setStatus(status);
     }
 }
@@ -346,7 +338,7 @@ bool System::valid() const {
         }
     }
     for (const Project& project : this->projects) {
-        if (project.getId() <= 0 || findProject(project.getId()) != &project || !projectStatus(project.getStatus())) {
+        if (project.getId() <= 0 || findProject(project.getId()) != &project) {
             return false;
         }
     }
@@ -364,7 +356,7 @@ bool System::valid() const {
         }
     }
     for (const auto& task : this->tasks) {
-        if (task == nullptr || task->getId() <= 0 || findTask(task->getId()) != task.get() || findProject(task->getProjectId()) == nullptr || !taskStatus(task->getStatus()) || !taskType(*task)) {
+        if (task == nullptr || task->getId() <= 0 || findTask(task->getId()) != task.get() || findProject(task->getProjectId()) == nullptr || !taskType(*task)) {
             return false;
         }
         for (int id : task->getStudentIds()) {

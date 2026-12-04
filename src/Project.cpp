@@ -45,8 +45,12 @@ void Project::setDeadline(std::string deadline) {
     this->deadline = deadline;
 }
 
-void Project::setStatus(std::string status) {
-    this->status = status;
+bool Project::setStatus(std::string status) {
+    if (status == "New" || status == "In progress" || status == "Done") {
+        this->status = status;
+        return true;
+    }
+    return false;
 }
 
 void Project::setResult(std::string result) {

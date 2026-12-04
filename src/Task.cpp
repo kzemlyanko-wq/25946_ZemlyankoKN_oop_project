@@ -47,8 +47,12 @@ void Task::setDeadline(std::string deadline) {
     this->deadline = deadline;
 }
 
-void Task::setStatus(std::string status) {
-    this->status = status;
+bool Task::setStatus(std::string status) {
+    if (status == "To do" || status == "In progress" || status == "Done") {
+        this->status = status;
+        return true;
+    }
+    return false;
 }
 
 IndividualTask::IndividualTask(int id, int project_id, std::string name, std::string description, std::string deadline, int student_id) :
