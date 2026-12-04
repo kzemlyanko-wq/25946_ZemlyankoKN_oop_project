@@ -54,5 +54,6 @@ public:
     void setProjectStatus(int id, std::string status);
     void setProjectResult(int id, std::string result);
     bool valid() const;
+    int getTaskCount(int project_id, bool done_only = false) const;
     double getProgress(int project_id) const;
 };

@@ -55,7 +55,7 @@ void Team::removeStudent(int id) {
 }
 
 void Team::setLeader(int id) {
-    if (hasStudent(id)) {
+    if (id == 0 || hasStudent(id)) {
         leader_id = id;
     }
 }

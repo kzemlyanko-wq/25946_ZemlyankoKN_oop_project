@@ -6,6 +6,7 @@
 #include <utility>
 #include <limits>
 #include <QMetaType>
+#include <QByteArray>
 
 static int readId(const QVariant& value) {
     if (value.userType() != QMetaType::Int && value.userType() != QMetaType::LongLong) {
@@ -19,9 +20,44 @@ static int readId(const QVariant& value) {
     return static_cast<int>(id);
 }
 
-bool DB::open() {
+static bool validText(const QSqlQuery& query, int first, int last, const char* table, const QString& encoding) {
+    for (int i = first; i <= last; i++) {
+        QVariant value = query.value(i);
+        QVariant raw = query.value(last + 1 + i - first);
+        if (value.isNull() || value.userType() != QMetaType::QString || raw.userType() != QMetaType::QByteArray) {
+            std::cerr << "Invalid text in " << table << ", ID: " << query.value(0).toString().toStdString() << '\n';
+            return false;
+        }
+        QString text = value.toString();
+        QByteArray bytes = text.toUtf8();
+        bool valid = true;
+        if (encoding != "UTF-8") {
+            bytes.clear();
+            bool high_surrogate = false;
+            for (QChar ch : text) {
+                if (high_surrogate != ch.isLowSurrogate()) {
+                    valid = false;
+                }
+                high_surrogate = ch.isHighSurrogate();
+                char low = static_cast<char>(ch.unicode() & 255);
+                char high = static_cast<char>(ch.unicode() >> 8);
+                bytes.append(encoding == "UTF-16le" ? low : high);
+                bytes.append(encoding == "UTF-16le" ? high : low);
+            }
+            valid = valid && !high_surrogate;
+        }
+        // The driver may already have replaced invalid characters. Compare with the stored bytes.
+        if (!valid || bytes != raw.toByteArray()) {
+            std::cerr << "Invalid text encoding in " << table << ", ID: " << query.value(0).toString().toStdString() << '\n';
+            return false;
+        }
+    }
+    return true;
+}
+
+bool DB::open(const QString& path) {
     this->db = QSqlDatabase::addDatabase("QSQLITE");
-    this->db.setDatabaseName("projects.db");
+    this->db.setDatabaseName(path);
     if (!this->db.open()) {
         std::cerr << this->db.lastError().text().toStdString() << '\n';
         return false;
@@ -227,11 +263,22 @@ bool DB::load(System& system) {
     }
     System temp;
     QSqlQuery query(this->db);
+    if (!query.exec("PRAGMA encoding") || !query.next()) {
+        return this->error(query);
+    }
+    QString encoding = query.value(0).toString();
+    query.finish();
+    if (encoding != "UTF-8" && encoding != "UTF-16le" && encoding != "UTF-16be") {
+        return this->error(query);
+    }
 
-    if (!query.exec("SELECT id, name, \"group\" FROM students ORDER BY id")) {
+    if (!query.exec("SELECT id, name, \"group\", CAST(name AS BLOB), CAST(\"group\" AS BLOB) FROM students ORDER BY id")) {
         return this->error(query);
     }
     while (query.next()) {
+        if (!validText(query, 1, 2, "students", encoding)) {
+            return this->error(query);
+        }
         int id = readId(query.value(0));
         if (!temp.addStudent(Student(id, query.value(1).toString().toStdString(), query.value(2).toString().toStdString()))) {
             return this->error(query);
@@ -241,10 +288,13 @@ bool DB::load(System& system) {
         return this->error(query);
     }
 
-    if (!query.exec("SELECT id, name, description, deadline, status, result FROM projects ORDER BY id")) {
+    if (!query.exec("SELECT id, name, description, deadline, status, result, CAST(name AS BLOB), CAST(description AS BLOB), CAST(deadline AS BLOB), CAST(status AS BLOB), CAST(result AS BLOB) FROM projects ORDER BY id")) {
         return this->error(query);
     }
     while (query.next()) {
+        if (!validText(query, 1, 5, "projects", encoding)) {
+            return this->error(query);
+        }
         int id = readId(query.value(0));
         Project project(id, query.value(1).toString().toStdString(), query.value(2).toString().toStdString(), query.value(3).toString().toStdString());
         if (!project.setStatus(query.value(4).toString().toStdString())) {
@@ -259,10 +309,13 @@ bool DB::load(System& system) {
         return this->error(query);
     }
 
-    if (!query.exec("SELECT id, project_id, name FROM teams ORDER BY id")) {
+    if (!query.exec("SELECT id, project_id, name, CAST(name AS BLOB) FROM teams ORDER BY id")) {
         return this->error(query);
     }
     while (query.next()) {
+        if (!validText(query, 2, 2, "teams", encoding)) {
+            return this->error(query);
+        }
         int id = readId(query.value(0));
         if (!temp.addTeam(Team(id, readId(query.value(1)), query.value(2).toString().toStdString()))) {
             return this->error(query);
@@ -307,10 +360,13 @@ bool DB::load(System& system) {
         return this->error(query);
     }
 
-    if (!query.exec("SELECT id, project_id, name, description, deadline, status, type FROM tasks ORDER BY id")) {
+    if (!query.exec("SELECT id, project_id, name, description, deadline, status, type, CAST(name AS BLOB), CAST(description AS BLOB), CAST(deadline AS BLOB), CAST(status AS BLOB), CAST(type AS BLOB) FROM tasks ORDER BY id")) {
         return this->error(query);
     }
     while (query.next()) {
+        if (!validText(query, 2, 6, "tasks", encoding)) {
+            return this->error(query);
+        }
         int id = readId(query.value(0));
         int project_id = readId(query.value(1));
         std::string name = query.value(2).toString().toStdString();

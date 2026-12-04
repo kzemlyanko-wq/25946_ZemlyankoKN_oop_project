@@ -241,7 +241,7 @@ void System::removeTeamStudent(int team_id, int student_id) {
 
 void System::setTeamLeader(int team_id, int student_id) {
     Team* team = editTeam(team_id);
-    if (team != nullptr && findStudent(student_id) != nullptr) {
+    if (team != nullptr && (student_id == 0 || findStudent(student_id) != nullptr)) {
         team->setLeader(student_id);
     }
 }
@@ -281,21 +281,22 @@ void System::setProjectResult(int id, std::string result) {
     }
 }
 
-double System::getProgress(int project_id) const {
+int System::getTaskCount(int project_id, bool done_only) const {
     int count = 0;
-    int done = 0;
     for (const auto& task : this->tasks) {
-        if (task->getProjectId() == project_id) {
+        if (task->getProjectId() == project_id && (!done_only || task->getStatus() == "Done")) {
             count++;
-            if (task->getStatus() == "Done") {
-                done++;
-            }
         }
     }
+    return count;
+}
+
+double System::getProgress(int project_id) const {
+    int count = this->getTaskCount(project_id);
     if (count == 0) {
         return 0;
     }
-    return 100.0 * done / count;
+    return 100.0 * this->getTaskCount(project_id, true) / count;
 }
 
 void System::updateStudent(int id, std::string name, std::string group) {
