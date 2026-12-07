@@ -1,0 +1,5 @@
+<map id="IndividualTask" name="IndividualTask">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,603,211,997"/>
+<area shape="rect" id="Node000002" href="$class_task.html" title=" " alt="" coords="23,5,193,555"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,567,111,603,106,602,108,572"/>
+</map>

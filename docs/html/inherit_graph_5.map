@@ -1,0 +1,7 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$class_task.html" title=" " alt="" coords="5,31,55,57"/>
+<area shape="rect" id="Node000001" href="$class_individual_task.html" title=" " alt="" coords="103,5,207,32"/>
+<area shape="poly" id="edge2_Node000000_Node000001" title=" " alt="" coords="69,34,104,28,100,31,70,39"/>
+<area shape="rect" id="Node000002" href="$class_team_task.html" title=" " alt="" coords="114,56,196,83"/>
+<area shape="poly" id="edge3_Node000000_Node000002" title=" " alt="" coords="70,49,116,60,111,62,70,55"/>
+</map>

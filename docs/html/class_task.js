@@ -1,0 +1,26 @@
+var class_task =
+[
+    [ "Task", "class_task.html#a7e41f35d8fdfd097e0d5f92f51283f86", null ],
+    [ "~Task", "class_task.html#a9e03df2df618f84f63b8ab5185a1c067", null ],
+    [ "addStudent", "class_task.html#a8112f72ad838e841e286f0f5af1df7f3", null ],
+    [ "getDeadline", "class_task.html#ad790e8d1adf7d852b6da58bef71e12ca", null ],
+    [ "getDescription", "class_task.html#aecbe79dd5334c9969320695b5a82e32a", null ],
+    [ "getId", "class_task.html#abf76ea8bb7d99718c0ae0d231fd4dc52", null ],
+    [ "getName", "class_task.html#a935789567ea9e7d078e363d537e9d688", null ],
+    [ "getProjectId", "class_task.html#aef1ee482f69c3f8f6280cc89f1de16e3", null ],
+    [ "getStatus", "class_task.html#a8c05d6a4b158326801f985ba75e25460", null ],
+    [ "getStudentCount", "class_task.html#a2eacd3c17efd0ac4e7e0956465899da9", null ],
+    [ "getStudentIds", "class_task.html#a759da896c71f2e3f4a78ecaf28f77506", null ],
+    [ "getType", "class_task.html#a529e7200b6379c4cf2da5f200c8f8609", null ],
+    [ "removeStudent", "class_task.html#a445dd63d88bb5ecbbe2f73d95713f9cb", null ],
+    [ "setDeadline", "class_task.html#a9200bd887208bf277bd90597691ff7ea", null ],
+    [ "setDescription", "class_task.html#ab8ae406050a25dafd29ef394f520c752", null ],
+    [ "setName", "class_task.html#a23abd79183a5c2bb1e6d3ff37b1cbf23", null ],
+    [ "setStatus", "class_task.html#a7108981a347f89fd9f8c5b46dd07818c", null ],
+    [ "deadline", "class_task.html#a2975f728def735be49efec0d0166c498", null ],
+    [ "description", "class_task.html#a14f67f96a806a46958b47f04a0a7550d", null ],
+    [ "id", "class_task.html#a1bdc8139dd647f9701e9f43e588749d7", null ],
+    [ "name", "class_task.html#a442a9a7a998c24b533b25575f6edeb3f", null ],
+    [ "project_id", "class_task.html#a7f65a2676f315f9388e6ad3f82bd90fe", null ],
+    [ "status", "class_task.html#adde2ce5f8ebaae66d884093a5169f228", null ]
+];
