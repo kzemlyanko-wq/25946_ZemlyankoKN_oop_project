@@ -290,12 +290,12 @@ var assemblies = [
   {
     "name": "StudentProjects",
     "classes": [
-      { "name": "DB.cpp", "rp": "StudentProjects_cpp.html", "cl": 230, "ucl": 70, "cal": 300, "tl": 433, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "DB.cpp", "rp": "StudentProjects_cpp.html", "cl": 230, "ucl": 70, "cal": 300, "tl": 439, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Project.cpp", "rp": "StudentProjects_cpp.2.html", "cl": 43, "ucl": 0, "cal": 43, "tl": 58, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Student.cpp", "rp": "StudentProjects_cpp.3.html", "cl": 20, "ucl": 0, "cal": 20, "tl": 28, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "System.cpp", "rp": "StudentProjects_cpp.4.html", "cl": 279, "ucl": 8, "cal": 287, "tl": 370, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Task.cpp", "rp": "StudentProjects_cpp.5.html", "cl": 90, "ucl": 0, "cal": 90, "tl": 126, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Team.cpp", "rp": "StudentProjects_cpp.6.html", "cl": 41, "ucl": 0, "cal": 41, "tl": 61, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "System.cpp", "rp": "StudentProjects_cpp.4.html", "cl": 279, "ucl": 8, "cal": 287, "tl": 375, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Task.cpp", "rp": "StudentProjects_cpp.5.html", "cl": 90, "ucl": 0, "cal": 90, "tl": 128, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Team.cpp", "rp": "StudentProjects_cpp.6.html", "cl": 41, "ucl": 0, "cal": 41, "tl": 62, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
     ]},
 ];
 

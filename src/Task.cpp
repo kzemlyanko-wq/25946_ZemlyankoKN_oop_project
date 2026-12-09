@@ -78,6 +78,7 @@ int IndividualTask::getStudentCount() const {
 }
 
 std::vector<int> IndividualTask::getStudentIds() const {
+    // empty list if no student is assigned
     if (this->student_id == 0) {
         return {};
     }
@@ -85,6 +86,7 @@ std::vector<int> IndividualTask::getStudentIds() const {
 }
 
 void IndividualTask::addStudent(int id) {
+    // replace the previous assignee
     this->setStudentId(id);
 }
 

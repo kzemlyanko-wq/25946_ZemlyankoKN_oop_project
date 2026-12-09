@@ -12,6 +12,7 @@ class Task {
 
 public:
     Task(int id, int project_id, std::string name, std::string description, std::string deadline);
+    // safe deletion through a base class pointer
     virtual ~Task() = default;
 
     int getId() const;

@@ -9,6 +9,7 @@
 #include <QByteArray>
 
 static int readId(const QVariant& value) {
+    // check id before converting to int
     if (value.userType() != QMetaType::Int && value.userType() != QMetaType::LongLong) {
         return 0;
     }
@@ -32,6 +33,7 @@ static bool validText(const QSqlQuery& query, int first, int last, const char* t
         QByteArray bytes = text.toUtf8();
         bool valid = true;
         if (encoding != "UTF-8") {
+            // restore utf-16 bytes in the original byte order
             bytes.clear();
             bool high_surrogate = false;
             for (QChar ch : text) {
@@ -153,6 +155,7 @@ bool DB::save(const System& system) {
         return false;
     }
     QSqlQuery query(this->db);
+    // delete dependent records first
     const char* tables[] = {"task_students", "team_students", "tasks", "teams", "projects", "students"};
     for (const char* table : tables) {
         if (!query.exec(QString("DELETE FROM ") + table)) {
@@ -261,6 +264,7 @@ bool DB::load(System& system) {
         std::cerr << this->db.lastError().text().toStdString() << '\n';
         return false;
     }
+    // use a temporary system to avoid losing current data
     System temp;
     QSqlQuery query(this->db);
     if (!query.exec("PRAGMA encoding") || !query.next()) {
@@ -344,6 +348,7 @@ bool DB::load(System& system) {
         return this->error(query);
     }
 
+    // load leaders after team members
     if (!query.exec("SELECT id, leader_id FROM teams WHERE leader_id IS NOT NULL")) {
         return this->error(query);
     }
@@ -375,6 +380,7 @@ bool DB::load(System& system) {
         std::string status = query.value(5).toString().toStdString();
         std::string type = query.value(6).toString().toStdString();
 
+        // create a task based on its stored type
         std::unique_ptr<Task> task;
         if (type == "individual") {
             task = std::make_unique<IndividualTask>(id, project_id, name, description, deadline, 0);

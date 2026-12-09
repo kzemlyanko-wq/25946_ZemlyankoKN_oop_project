@@ -10,6 +10,7 @@ class System {
     std::vector<Student> students;
     std::vector<Team> teams;
     std::vector<Project> projects;
+    // store both task types using base class pointers
     std::vector<std::unique_ptr<Task>> tasks;
 
     Student* editStudent(int id);

@@ -265,11 +265,13 @@ void MainWindow::saveChanges() {
         this->refresh();
         return;
     }
+    // restore previous data if saving fails
     if (this->db.load(this->system)) {
         this->refresh();
         QMessageBox::critical(this, QStringLiteral("Ошибка"), QStringLiteral("Не удалось сохранить изменения. Предыдущие данные восстановлены из базы."));
     }
     else {
+        // disable editing if reloading fails
         this->tabs->setEnabled(false);
         this->statusBar()->showMessage(QStringLiteral("Ошибка базы данных. Перезапустите приложение."));
         QMessageBox::critical(this, QStringLiteral("Ошибка"), QStringLiteral("Не удалось сохранить изменения и перечитать базу. Дальнейшее редактирование отключено. Перезапустите приложение."));
@@ -512,6 +514,7 @@ static bool teamDialog(QWidget* parent, const System& system, int& id, int& proj
     }
     QComboBox leader_input(&dialog);
     setupCombo(leader_input);
+    // show only selected members as possible leaders
     auto showLeaders = [&]() {
         int leader = leader_input.currentData().toInt();
         leader_input.clear();
@@ -747,6 +750,7 @@ static bool taskDialog(QWidget* parent, const System& system, int& id, int& proj
     members.setMinimumHeight(120);
     members.setWordWrap(true);
     members.setSelectionMode(QAbstractItemView::NoSelection);
+    // show each project member only once
     auto showMembers = [&]() {
         members.clear();
         int project = project_input.currentData().toInt();
@@ -988,6 +992,7 @@ void MainWindow::showResults() {
         addRow(this->results, values);
         int row = this->results->rowCount() - 1;
         QProgressBar* bar = new QProgressBar(this->results);
+        // scale by 10 to show decimal percentages
         bar->setRange(0, 1000);
         bar->setValue(qRound(progress * 10));
         bar->setFormat(progress_text);

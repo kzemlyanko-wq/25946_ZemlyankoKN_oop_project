@@ -290,7 +290,7 @@ var assemblies = [
   {
     "name": "StudentProjects headers",
     "classes": [
-      { "name": "Task.h", "rp": "StudentProjects_headers_h.html", "cl": 1, "ucl": 0, "cal": 1, "tl": 62, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Task.h", "rp": "StudentProjects_headers_h.html", "cl": 1, "ucl": 0, "cal": 1, "tl": 63, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Team.h", "rp": "StudentProjects_headers_h.2.html", "cl": 1, "ucl": 0, "cal": 1, "tl": 26, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
     ]},
 ];

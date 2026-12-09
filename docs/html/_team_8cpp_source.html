@@ -169,10 +169,11 @@ $(function(){initNavTree('_team_8cpp_source.html','',''); });
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
 <div class="foldopen" id="foldopen00057" data-start="{" data-end="}">
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="class_team.html#aa6372c70da367249444bd692564d40c3">   57</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_team.html#aa6372c70da367249444bd692564d40c3">Team::setLeader</a>(<span class="keywordtype">int</span> <span class="keywordtype">id</span>) {</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keywordflow">if</span> (<span class="keywordtype">id</span> == 0 || <a class="code hl_function" href="class_team.html#ae9a4ed1d657db73103e233c9568a763f">hasStudent</a>(<span class="keywordtype">id</span>)) {</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        <a class="code hl_variable" href="class_team.html#ac40336b68e5fe8ae27e0eafdb237a41b">leader_id</a> = <a class="code hl_variable" href="class_team.html#a5abfa02cf82655614c89bfac259c89a3">id</a>;</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    }</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>}</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="comment">// 0 means no leader and only team members can be leaders</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordflow">if</span> (<span class="keywordtype">id</span> == 0 || <a class="code hl_function" href="class_team.html#ae9a4ed1d657db73103e233c9568a763f">hasStudent</a>(<span class="keywordtype">id</span>)) {</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <a class="code hl_variable" href="class_team.html#ac40336b68e5fe8ae27e0eafdb237a41b">leader_id</a> = <a class="code hl_variable" href="class_team.html#a5abfa02cf82655614c89bfac259c89a3">id</a>;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    }</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>}</div>
 </div>
 <div class="ttc" id="a_team_8h_html"><div class="ttname"><a href="_team_8h.html">Team.h</a></div></div>
 <div class="ttc" id="aclass_team_html_a07f86405c9ded0eb9749f68e67ff3438"><div class="ttname"><a href="class_team.html#a07f86405c9ded0eb9749f68e67ff3438">Team::project_id</a></div><div class="ttdeci">int project_id</div><div class="ttdef"><b>Definition</b> <a href="_team_8h_source.html#l00007">Team.h:7</a></div></div>

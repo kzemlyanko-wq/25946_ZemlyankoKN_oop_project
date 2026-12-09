@@ -34,6 +34,7 @@ Student* System::editStudent(int id) {
 void System::removeStudent(int id) {
     for (std::size_t i = 0; i < this->students.size(); i++) {
         if (this->students[i].getId() == id) {
+            // remove student references before deleting the student
             for (Team& team : this->teams) {
                 team.removeStudent(id);
             }
@@ -123,6 +124,7 @@ Project* System::editProject(int id) {
 void System::removeProject(int id) {
     for (std::size_t i = 0; i < this->projects.size(); i++) {
         if (this->projects[i].getId() == id) {
+            // delete related tasks and teams but keep students
             for (auto it = this->tasks.begin(); it != this->tasks.end();) {
                 if ((*it)->getProjectId() == id) {
                     it = this->tasks.erase(it);
@@ -215,6 +217,7 @@ bool System::hasProjectStudent(int project_id, int student_id) const {
 }
 
 void System::removeProjectStudent(int project_id, int student_id) {
+    // keep assignments if the student is still in the project
     if (!hasProjectStudent(project_id, student_id)) {
         for (const auto& task : this->tasks) {
             if (task->getProjectId() == project_id) {
@@ -248,6 +251,7 @@ void System::setTeamLeader(int team_id, int student_id) {
 
 void System::addTaskStudent(int task_id, int student_id) {
     Task* task = editTask(task_id);
+    // only project members can work on its tasks
     if (task != nullptr && findStudent(student_id) != nullptr && hasProjectStudent(task->getProjectId(), student_id)) {
         task->addStudent(student_id);
     }
@@ -333,6 +337,7 @@ void System::updateTask(int id, std::string name, std::string description, std::
 }
 
 bool System::valid() const {
+    // check ids and relationships before saving
     for (const Student& student : this->students) {
         if (student.getId() <= 0 || findStudent(student.getId()) != &student) {
             return false;

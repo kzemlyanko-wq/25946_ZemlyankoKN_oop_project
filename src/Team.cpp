@@ -55,6 +55,7 @@ void Team::removeStudent(int id) {
 }
 
 void Team::setLeader(int id) {
+    // 0 means no leader and only team members can be leaders
     if (id == 0 || hasStudent(id)) {
         leader_id = id;
     }

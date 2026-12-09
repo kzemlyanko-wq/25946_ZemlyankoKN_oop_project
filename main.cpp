@@ -51,6 +51,7 @@ int main(int argc, char* argv[]) {
         path = QFileInfo(parser.value(database)).absoluteFilePath();
     }
     else {
+        // store the database in the local app data folder
         QString folder = QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
         if (folder.isEmpty() || !QDir().mkpath(folder)) {
             QMessageBox::critical(nullptr, QStringLiteral("Ошибка"), QStringLiteral("Не удалось создать каталог базы данных."));
@@ -70,6 +71,7 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
+    // add demo data only to an empty system
     if (parser.isSet(demo) && system.getStudents().empty() && system.getProjects().empty() && system.getTeams().empty() && system.getTasks().empty()) {
         fillDemo(system);
         if (!db.save(system)) {
