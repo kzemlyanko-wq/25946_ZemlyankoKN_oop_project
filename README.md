@@ -2,36 +2,18 @@
 
 **English** | [Русский](README.ru.md)
 
-A desktop application for managing student projects, teams, tasks and project results. Developed as a course project in object-oriented programming at Novosibirsk State University.
+This is my OOP course project at Novosibirsk State University. I made a desktop app to manage several student projects and see what is already done in each one.
 
-The application has a Russian-language graphical interface and stores its data in a local SQLite database.
+You can add students, make teams and choose team leaders. Each task have a deadline, a status and people who work on it. You can search, edit and delete records. The app saves changes in SQLite, so the data stays there when you close it.
 
-## Features
+I wrote the project in C++17. I used Qt Widgets for the window and Qt SQL to work with the database. I use CMake to build the app and Google Test to run the tests.
 
-- Add, edit, remove and search for students and projects.
-- Create teams, manage their members and assign team leaders.
-- Create individual and team tasks with deadlines, statuses and assignees.
-- Track project progress and record project results.
-- Save changes automatically and restore data when the application starts.
-
-## Technology stack
-
-| Technology | Purpose |
-| --- | --- |
-| C++17 and STL | Application logic and object-oriented model |
-| Qt Widgets | Desktop graphical interface |
-| Qt SQL and SQLite | Local data storage |
-| CMake | Build configuration |
-| Google Test | Unit and database integration tests |
-| Microsoft Code Coverage and ReportGenerator | Line coverage report |
-| Doxygen and Graphviz | Technical documentation and class diagrams |
-
-## Architecture
+## How it works
 
 ```mermaid
 classDiagram
     MainWindow --> System : operations
-    MainWindow --> DB : persistence
+    MainWindow --> DB : data storage
     DB ..> System : save and load
     System *-- Student
     System *-- Project
@@ -41,65 +23,46 @@ classDiagram
     Task <|-- TeamTask
 ```
 
-| Class | Responsibility |
-| --- | --- |
-| `Student` | Student ID, name and academic group |
-| `Project` | Project information, deadline, status and result |
-| `Team` | Project membership, team members and leader |
-| `Task` | Abstract base class for project tasks |
-| `IndividualTask` | Task with at most one assignee |
-| `TeamTask` | Task with multiple possible assignees |
-| `System` | Coordinates operations and maintains relationships between objects |
-| `DB` | Creates the SQLite schema and saves or loads system data |
-| `MainWindow` | Displays data and handles user actions |
+`MainWindow` has the tabs and forms. For example, when you delete a project, the window calls a method in `System`. It removes the teams and tasks for that project. The students stay in the list. `DB` creates the SQLite tables and saves the data.
 
-### OOP principles
+An individual task can have one person assigned to it. A team task can have several. Both task types inherit from `Task` and share fields like the name, deadline and status. `System` keeps them in one list of `std::unique_ptr<Task>`. Each task type has its own way to add a person through a virtual method.
 
-- **Encapsulation:** class fields are private and accessed through methods. Team membership and status validation are handled by the relevant classes.
-- **Inheritance:** `IndividualTask` and `TeamTask` inherit shared fields and methods from `Task`.
-- **Polymorphism:** `System` stores both task types in `std::vector<std::unique_ptr<Task>>` and uses virtual methods to manage assignees. A virtual destructor allows safe deletion through base class pointers.
-- **Separation of responsibilities:** the GUI, domain logic and database are implemented separately.
+`DB` uses a transaction when it saves. When it loads data, it first fills a temporary `System`. It replaces the current data only when loading succeeds. If there is an error, the app keeps the data it already has.
 
-### Data storage and progress
+Project progress is the share of tasks that are done. For example, one task out of four gives 25%. A project with no tasks has 0% progress. You can change the project status separately.
 
-The database contains six tables: `students`, `projects`, `teams`, `team_students`, `tasks` and `task_students`. Relationships are stored using IDs and foreign keys. Saving uses a transaction; loading builds a temporary `System` before replacing the current data on success.
-
-Project progress is calculated as the number of completed tasks divided by the total number of tasks, multiplied by 100. A project with no tasks has 0% progress. Project status is set separately from calculated progress.
-
-## Project structure
+## Project files
 
 ```text
 .
-├── src/                 # Application classes (.h and .cpp)
-├── tests/               # Google Test sources
+├── src/                 # App classes (.h and .cpp)
+├── tests/               # Google Test files
 ├── coverage/html/       # HTML coverage report
-├── docs/html/           # Generated Doxygen documentation
-├── docs/screenshots/    # Five application tabs with demonstration data
-├── main.cpp             # Application entry point
-├── CMakeLists.txt       # Build configuration
-├── Doxyfile             # Doxygen configuration
+├── docs/html/           # Doxygen documentation
+├── docs/screenshots/    # Screenshots of the five tabs
+├── main.cpp             # Where the app starts
+├── CMakeLists.txt       # Build settings
+├── Doxyfile             # Doxygen settings
 ├── README.md            # English README
 └── README.ru.md         # Russian README
 ```
 
 ## Build and run
 
-The instructions below are for Windows with MSVC. The application was tested with Qt 6.8.3 (MSVC x64).
+I tested the project on Windows with MSVC x64 and Qt 6.8.3. To build it, you need these tools.
 
-Requirements:
-
-- A C++17-compatible MSVC toolchain and Windows SDK
+- MSVC with C++17 support and a Windows SDK
 - CMake and Git
-- Qt 6 with Core, Widgets and SQL (including the QSQLITE driver)
+- Qt 6 Core, Widgets and SQL with the QSQLITE driver
 
-Open an x64 Developer PowerShell for Visual Studio and clone the repository:
+Open x64 Developer PowerShell for Visual Studio and clone the project.
 
 ```powershell
 git clone https://github.com/kzemlyanko-wq/25946_ZemlyankoKN_oop_project.git
 cd 25946_ZemlyankoKN_oop_project
 ```
 
-Adjust the Qt installation path if necessary. Use the MSVC Qt package that matches your compiler and architecture.
+I use the Qt path shown below. If you have a different path, change `$qt`. Use the Qt build for MSVC x64.
 
 ```powershell
 $qt = "C:\Qt\6.8.3\msvc2022_64"
@@ -108,23 +71,23 @@ cmake -S . -B build -DCMAKE_PREFIX_PATH="$qt"
 cmake --build build --config Release
 ```
 
-For the Visual Studio multi-configuration generator, run:
+If you used the Visual Studio generator, run the Release build like this.
 
 ```powershell
 .\build\Release\student_projects.exe
 ```
 
-The database is created automatically in the local application data directory (`StudentProjects/projects.db`). To open a separate demo database:
+On a normal start, the app creates `StudentProjects/projects.db` in its local app data folder. To try the app with sample data, run it with a separate database.
 
 ```powershell
 .\build\Release\student_projects.exe --database demo.db --demo
 ```
 
-`--database` selects the database file. `--demo` adds sample data only if the database is empty. The database directory must exist and be writable.
+Use `--database` to choose the database file. `--demo` adds sample data only if the database is empty. The folder for the file must already exist, and the app needs permission to write there.
 
-## Testing
+## Tests
 
-Google Test is fetched by CMake when tests are enabled, so the first test configuration needs internet access to GitHub. From the same developer shell with Qt on `PATH`:
+The first time you set up the tests, CMake downloads Google Test from GitHub. Run these commands in the same shell where you added Qt to `PATH`.
 
 ```powershell
 cmake -S . -B build-tests -DCMAKE_PREFIX_PATH="$qt" -DBUILD_TESTING=ON -DBUILD_DB_TESTS=ON
@@ -132,7 +95,7 @@ cmake --build build-tests --config Debug
 ctest --test-dir build-tests -C Debug --output-on-failure
 ```
 
-To run only the domain unit tests without Qt, configure a separate build directory:
+You can also run only the unit tests without Qt.
 
 ```powershell
 cmake -S . -B build-unit -DBUILD_APP=OFF -DBUILD_TESTING=ON -DBUILD_DB_TESTS=OFF
@@ -140,7 +103,7 @@ cmake --build build-unit --config Debug
 ctest --test-dir build-unit -C Debug --output-on-failure
 ```
 
-| Test suite | Tests |
+| Test group | Tests |
 | --- | ---: |
 | Student | 3 |
 | Team | 3 |
@@ -148,13 +111,13 @@ ctest --test-dir build-unit -C Debug --output-on-failure
 | Task | 5 |
 | System | 16 |
 | DB | 13 |
-| **Total passed in the last recorded run** | **43/43** |
+| **Passed in the last run** | **43/43** |
 
-CTest lists 31 entries for the full suite: 30 unit tests plus one database integration test executable containing 13 Google Test cases. Integration tests use temporary SQLite databases.
+All 43 tests passed in the last run. CTest shows 31 entries because it runs the 13 database tests together in `student_projects_db_tests`. Those tests use temporary SQLite files.
 
 ## Code coverage
 
-The recorded line coverage is **90.01% (703/781 lines)** for six implementation files. GUI code, `main.cpp`, test sources and third-party code are excluded from this measurement.
+The tests covered **703 out of 781 lines (90.01%)** in six files with the app logic and database code. The number excludes the interface code, `main.cpp`, the tests and third-party libraries.
 
 | File | Covered lines | Line coverage |
 | --- | ---: | ---: |
@@ -168,27 +131,25 @@ The recorded line coverage is **90.01% (703/781 lines)** for six implementation 
 
 [Coverage report](coverage/html/index.html)
 
-The line coverage report was regenerated after the comment-only updates. Its source listings match the documented version.
+I updated the report after adding comments so the line numbers match the code.
 
 ## Documentation
 
-[Doxygen documentation](docs/html/index.html) contains English API pages for all nine application classes, source listings, search and class diagrams.
+In the [Doxygen documentation](docs/html/index.html), you can look at all nine classes, open the source code or search for a method. The pages are in English.
 
 [Task inheritance diagram](docs/html/class_task__inherit__graph.svg) · [MainWindow dependency diagram](docs/html/class_main_window__coll__graph.svg)
 
-To regenerate the documentation with Doxygen and Graphviz available on `PATH`:
+If Doxygen and Graphviz are on `PATH`, you can build the documentation from the project folder.
 
 ```powershell
 doxygen Doxyfile
 ```
 
-The documentation was generated using Doxygen 1.14.0 and Graphviz 16.0.0. Open `docs/html/index.html` or `coverage/html/index.html` in a browser after cloning the repository. GitHub's file viewer does not serve these HTML reports as websites.
+I used Doxygen 1.14.0 and Graphviz 16.0.0. You can open both reports in a browser from your local copy of the project. The main files are `docs/html/index.html` and `coverage/html/index.html`.
 
-## Interface
+## Screenshots
 
-The application contains five tabs: Students, Projects, Teams, Tasks and Results. Each tab provides a searchable table. The Results tab displays completed task counts, calculated progress and the recorded project result.
-
-Screenshots use fictional demonstration records.
+There is five tabs shown below with sample data. On the Results tab, you can see how many tasks are done and what each project has finished.
 
 ### Students
 
